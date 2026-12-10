@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Nightfall Duel",
+  "short_name": "Nightfall",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100e11",
+  "theme_color": "#100e11",
+  "description": "A cinematic offline fighting game with three guardians and a training arena.",
+  "icons": [
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

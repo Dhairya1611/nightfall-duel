@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100e11">
+  <meta name="description" content="Nightfall Duel, a cinematic offline fighting game.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Nightfall Duel</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Nightfall Duel"><span class="sigil" aria-hidden="true">✦</span><span>NIGHTFALL <b>DUEL</b></span></a>
+      <div class="toolbar">
+        <span class="offline" id="offlineStatus">SINGLE PLAYER</span>
+        <button class="tool" id="sound" type="button" aria-pressed="true" aria-label="Toggle sound">Sound on</button>
+        <button class="tool" id="pause" type="button" hidden>Pause</button>
+      </div>
+    </header>
+    <section class="fight-frame" id="top" aria-label="Nightfall Duel game">
+      <div class="stage" id="stage">
+        <canvas id="arena" width="1120" height="520" aria-hidden="true"></canvas>
+        <div class="hud" id="hud" hidden>
+          <div class="meter fighter-hud"><div class="meter-name"><span>Kage</span><span id="playerRounds" class="round-pips"></span></div><div class="track" id="playerMeter" role="meter" aria-label="Your health" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="stamina" id="stamina" role="meter" aria-label="Your stamina" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+          <div class="clock"><strong id="clock">55</strong><small id="round">ROUND 1</small></div>
+          <div class="meter opponent-hud"><div class="meter-name"><span id="opponentName">The Sentinel</span><span id="enemyRounds" class="round-pips"></span></div><div class="track" id="enemyMeter" role="meter" aria-label="Opponent health" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+        </div>
+        <div class="announcement" id="announcement" role="status" aria-live="polite"></div>
+        <div class="stage-caption"><span></span><b id="location">The Ember Gate</b></div>
+        <div class="menu" id="menu">
+          <div class="menu-content">
+            <div class="eyebrow" id="menuKicker">THE EMBER GATE</div>
+            <h1 id="menuTitle" tabindex="-1">Nightfall<em>Duel</em></h1>
+            <p id="menuDescription">Three guardians stand between you and the Ember Gate. Read their attacks and fight your way through.</p>
+            <div class="mode" id="difficultyPicker" role="group" aria-label="Difficulty">
+              <button type="button" data-difficulty="story" aria-pressed="false">Story</button><button type="button" data-difficulty="duelist" aria-pressed="true">Duelist</button><button type="button" data-difficulty="master" aria-pressed="false">Master</button>
+            </div>
+            <div class="menu-actions"><button class="primary" id="mainAction" type="button">Begin campaign <span aria-hidden="true">→</span></button><button class="secondary" id="altAction" type="button">Training</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="fight-controls" id="controls" hidden aria-label="On-screen controls">
+        <div class="control-group"><button data-action="left" aria-label="Move left">← <small>A</small></button><button data-action="right" aria-label="Move right">→ <small>D</small></button><button data-action="jump">Jump <small>W</small></button></div>
+        <div class="control-group"><button data-action="dodge">Dodge <small>Space</small></button><button data-action="guard">Guard <small>L</small></button><button data-action="light" class="attack">Strike <small>J</small></button><button data-action="heavy" class="heavy">Heavy <small>K</small></button></div>
+      </div>
+    </section>
+    <div class="details">
+      <section class="detail-panel"><h2>Campaign</h2><ol class="roster" id="roster"></ol></section>
+      <section class="detail-panel"><h2>Controls</h2><div class="key-guide"><span><kbd>A</kbd><kbd>D</kbd> Move</span><span><kbd>W</kbd> Jump</span><span><kbd>J</kbd> Strike</span><span><kbd>K</kbd> Heavy</span><span><kbd>L</kbd> Guard</span><span><kbd>Space</kbd> Dodge</span><span><kbd>Esc</kbd> Pause</span></div><p>Watch for an attack windup. Dodge through the hit or guard and counter before your opponent recovers.</p></section>
+    </div>
+    <footer>Nightfall Duel <a id="download" href="Nightfall-Duel.html" download hidden>Download offline game</a></footer>
+  </main>
+  <noscript>Enable JavaScript in your browser to play Nightfall Duel.</noscript>
+  <script src="combat.js"></script>
+  <script src="render.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
